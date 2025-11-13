@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Renda-Clima - Seu Negócio de Partida Rápida</title>
+    <meta name="description" content="A armadilha dos R$5.000 está te impedindo de faturar R$150,00 por hora? Descubra o Método Renda-Clima e quebre a paralisia hoje.">
+
+    <meta property="og:title" content="A Armadilha dos R$5.000 que te Impede de Faturar R$150/hora">
+    <meta property="og:description" content="O 'Método Renda-Clima' é a chave para destravar seu 'Negócio de Partida Rápida'.">
+    <meta property="og:type" content="website">
+    <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#003366',
+                        'brand-green': '#22C55E', // Lucro
+                        'brand-orange': '#F97316', // Urgência/CTA
+                        'gray-light': '#f3f4f6',
+                        'gray-dark': '#111827',
+                        'brand-yellow-highlight': '#FACC15', // Destaque Oferta
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow-yellow': '0 0 15px rgba(250, 204, 21, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-block-shadow { text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); }
+
+        /* --- Animations & Transitions --- */
+        .accordion-content { transition: max-height 0.3s ease-out; max-height: 0; overflow: hidden; }
+        .modal { transition: opacity 0.3s ease; }
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .is-visible { opacity: 1; transform: translateY(0); }
+
+        /* --- CTA Pulse (Refined) --- */
+        @keyframes pulse-shadow {
+            0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(250, 204, 21, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+        }
+        .cta-pulse { animation: pulse-shadow 2s infinite; }
+        .cta-button-main { transition: all 0.2s ease; }
+        .cta-button-main:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); }
+        .cta-button:active { animation: shake 0.15s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(3px); }
+            75% { transform: translateX(-3px); }
+        }
+
+        /* --- Progress Bar --- */
+        #progress-bar { position: fixed; top: 0; left: 0; height: 5px; background-color: #F97316; width: 0%; z-index: 100; transition: width 0.1s linear; }
+
+        /* --- Visitor Counter (Bottom Left) --- */
+        #visitor-counter { position: fixed; bottom: 15px; left: 15px; background-color: rgba(17, 24, 39, 0.9); color: white; padding: 8px 15px; border-radius: 50px; z-index: 50; font-size: 14px; display: flex; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); transform: translateX(-200%); }
+        #visitor-counter.visible { transform: translateX(0); }
+        #visitor-counter .live-dot { width: 8px; height: 8px; background-color: #34D399; border-radius: 50%; margin-right: 8px; animation: pulse-live 1.5s infinite; }
+        @keyframes pulse-live {
+            0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+
+        /* --- Social Proof Toast (Bottom Right) --- */
+        .social-proof-toast { position: fixed; bottom: 20px; right: 20px; background-color: #fff; color: #333; padding: 16px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 1000; opacity: 0; transform: translateY(50px); transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); max-width: 320px; border-left: 5px solid #F97316; font-size: 14px; }
+        .social-proof-toast.show { opacity: 1; transform: translateY(0); }
+
+        /* --- Utility --- */
+        .dark-card ul svg { color: #22C55E; }
+        .dark-card ul .line-through svg { color: #F87171; }
+
+        /* --- Video Loader Spinner --- */
+        .loader {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #F97316;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+
+    <script>
+        // --- CONFIGURAÇÃO NQC (No-Code CAPI) ---
+        // SUBSTITUA [SEU_PIXEL_ID] E [seu-worker-capi.seu-dominio.workers.dev]
+        const FB_PIXEL_ID = '[SEU_PIXEL_ID]';
+        const CAPI_WORKER_URL = 'https://seu-worker-capi.seu-dominio.workers.dev';
+        const PAGE_VALUE = 97.00; // Valor base da página (Plano Ouro)
+
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+        // Funções Auxiliares
+        function generateEventId(){return'event-'+Date.now()+'-'+Math.random().toString(36).substr(2,9);}
+        function getCookie(n){const v=`; ${document.cookie}`,p=v.split(`; ${n}=`);if(p.length===2)return p.pop().split(';').shift();}
+
+        // Inicialização de Dados do Usuário (Persistência Simples via LocalStorage)
+        try {
+            const d=localStorage.getItem('nqc_user_data');
+            window.nqc_data=d?JSON.parse(d):{user:{external_id:'nqc-'+Date.now()+'-'+Math.random().toString(36).substr(2,9)}};
+            if(!d)localStorage.setItem('nqc_user_data',JSON.stringify(window.nqc_data));
+        } catch(e) {
+            window.nqc_data={user:{}};
+        }
+
+        // Função de Envio para CAPI (Server-Side)
+        async function sendToServer(evName, evId, cusData = {}, usrData = {}) {
+            if (CAPI_WORKER_URL.includes('seu-worker-capi')) {
+                console.warn("NQC: CAPI Worker URL não configurado. Skipping server event.");
+                return;
+            }
+            const fbc = getCookie('_fbc'), fbp = getCookie('_fbp');
+            const fUD = {...window.nqc_data.user, ...usrData};
+            if(fbc) fUD.fbc = fbc;
+            if(fbp) fUD.fbp = fbp;
+
+            const pLoad = {
+                data: [{
+                    event_name: evName,
+                    event_time: Math.floor(Date.now() / 1000),
+                    event_id: evId,
+                    event_source_url: window.location.href,
+                    user_data: fUD,
+                    custom_data: cusData
+                }]
+            };
+
+            try {
+                const r = await fetch(CAPI_WORKER_URL, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(pLoad)
+                });
+                console.log('NQC Response:', await r.json());
+            } catch(e) {
+                console.error('NQC Error:', e);
+            }
+        }
+
+        // Inicialização do Pixel
+        fbq('init', FB_PIXEL_ID, window.nqc_data.user);
+
+        // Evento PageView
+        const evId_pv = generateEventId();
+        fbq('track', 'PageView', {}, {eventID: evId_pv});
+        sendToServer('PageView', evId_pv);
+
+        // Evento ViewContent
+        const evId_vc = generateEventId();
+        const cD_vc = {
+            content_name: 'Método Renda-Clima - Oferta Principal',
+            value: PAGE_VALUE,
+            currency: 'BRL'
+        };
+        fbq('track', 'ViewContent', cD_vc, {eventID: evId_vc});
+        sendToServer('ViewContent', evId_vc, cD_vc);
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=[SEU_PIXEL_ID]&ev=PageView&noscript=1"/></noscript>
+</head>
+
+<body class="bg-gray-light text-gray-dark antialiased">
+
+    <div id="ultimate-persuasion-container" style="background-color: rgba(17, 24, 39, 0.95); color: #FFFFFF; padding: 16px 25px; text-align: center; font-size: clamp(16px, 2.5vw, 19px); line-height: 1.5; font-weight: 500; border-bottom: 4px solid #F97316; text-shadow: 1px 1px 4px rgba(0,0,0,0.8); font-family: 'Inter', sans-serif; transition: opacity 0.7s ease-in-out; opacity: 0; position: relative; z-index: 101;">
+        </div>
+
+    <script>
+    (function() {
+        const container = document.getElementById('ultimate-persuasion-container');
+        if (!container) return;
+
+        const hour = (new Date).getHours();
+        let fallbackMessage = '';
+
+        // 1. Define a mensagem padrão baseada na hora (Execução Imediata)
+        if (hour >= 5 && hour < 12) {
+            fallbackMessage = 'Bom dia! Cansado da barreira do alto custo para ter renda extra DE VERDADE? Existe a forma inteligente: Alto Valor por hora com baixo custo inicial. Comece HOJE!';
+        } else if (hour >= 12 && hour < 18) {
+            fallbackMessage = 'Boa tarde! Ignore o caminho caro... Descubra como gerar ALTO valor por hora com baixo custo inicial. Veja como AGORA!';
+        } else {
+            fallbackMessage = 'Boa noite! Frustrado pelo alto investimento, para iniciar qualquer negócio?? Descubra o caminho inteligente para gerar grande lucro real por hora, que tem transformado realidades!';
+        }
+
+        // Função para atualizar o conteúdo do container
+        function updateContent(line1, line2 = '') {
+            let content = `<p style="margin:0; padding:0;">${line1}</p>`;
+            if (line2) {
+                content += `<span style="font-size: clamp(12px, 2vw, 14px); opacity: 0.8; display: block; margin-top: 8px;">${line2}</span>`;
+            }
+            container.innerHTML = content;
+            setTimeout(() => { container.style.opacity = '1'; }, 50); // Fade-in suave
+        }
+
+        // Mostra a mensagem padrão imediatamente
+        updateContent(fallbackMessage, 'Nota: A demanda por serviços práticos de alto valor por hora na sua região é real e crescente. Enquanto você analisa ou ainda nem sabe disso, outros já estão descobrindo como atender essa demanda... Veja como, antes que essa janela de oportunidade se feche.');
+
+        // 2. Tenta aprimorar a mensagem com Geolocalização e Clima (Execução Assíncrona)
+        async function enhanceMessage() {
+            try {
+                // Fetch Geolocation Data
+                const geoResponse = await fetch('https://ipapi.co/json/');
+                if (!geoResponse.ok) throw new Error('API Geo response not OK');
+                const geoData = await geoResponse.json();
+
+                if (geoData && geoData.city) {
+                    const city = geoData.city;
+                    let temp = null;
+                    let enhancedLine1 = fallbackMessage; // Começa com o fallback
+                    const randomCount = Math.floor(Math.random() * (45 - 15 + 1)) + 15;
+
+                    // Fetch Weather Data (se tivermos coordenadas)
+                    if (geoData.latitude && geoData.longitude) {
+                        try {
+                            const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${geoData.latitude}&longitude=${geoData.longitude}&current_weather=true`);
+                            if (weatherResponse.ok) {
+                                const weatherData = await weatherResponse.json();
+                                if (weatherData && weatherData.current_weather) {
+                                    temp = Math.round(weatherData.current_weather.temperature);
+                                }
+                            }
+                        } catch (weatherError) {
+                            console.warn("Weather API failed.", weatherError.message);
+                        }
+                    }
+
+                    // Lógica de Mensagem baseada no Clima
+                    if (temp !== null) {
+                        if (temp > 25) {
+                            enhancedLine1 = `Está quente em ${city} (${temp}°C)! Quantos ar-condicionados poderiam gerar R$150 pra você *agora*? A 'Partida Rápida' está gritando!`;
+                        } else if (temp < 18) {
+                            enhancedLine1 = `Friozinho em ${city} (${temp}°C)? Enquanto 99% param, a 'Estratégia Anti-Inverno' te mostra como faturar R$150/hora *mesmo assim*.`;
+                        } else {
+                             // Se a temperatura for moderada, apenas adiciona a cidade à saudação padrão
+                             enhancedLine1 = fallbackMessage.replace('! ', ` em ${city}! `);
+                        }
+                    } else {
+                        // Se não tiver clima, apenas adiciona a cidade à saudação padrão
+                        enhancedLine1 = fallbackMessage.replace('! ', ` em ${city}! `);
+                    }
+
+
+                    const enhancedLine2 = `Nota: Não perca tempo! Mais de ${randomCount} pessoas em ${city} estão buscando essa mesma oportunidade agora!`;
+
+                    // Atualiza o container com a mensagem aprimorada
+                    updateContent(enhancedLine1, enhancedLine2);
+
+                } else {
+                    throw new Error('City not found in Geo Data');
+                }
+            } catch (error) {
+                console.warn("Geo/Clima enhancement failed. Keeping fallback message.", error.message);
+                // Se falhar, a mensagem padrão já está visível, então não fazemos nada.
+            }
+        }
+
+        // Inicia o aprimoramento após um pequeno delay para não competir com recursos críticos
+        setTimeout(enhanceMessage, 500);
+
+    })();
+    </script>
+
+    <div id="progress-bar"></div>
+    <div id="visitor-counter">
+        <div class="live-dot"></div>
+        <div><span id="visitor-count" class="font-bold">147</span> pessoas acessando agora...</div>
+    </div>
+
+    <header class="bg-white shadow-md pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <h1 data-animate class="reveal-on-scroll text-2xl md:text-3xl lg:text-4xl font-black text-center mb-6 leading-tight text-block-shadow">
+                E se o 'sonho' da Instalação de Ar (aquele investimento inicial médio de R$ 5.000,00) for a <span class="text-red-600 underline decoration-wavy decoration-4">Distração Perfeita</span>...
+            </h1>
+            <h2 data-animate class="reveal-on-scroll text-xl md:text-2xl font-semibold text-center mb-8 text-gray-700 text-block-shadow">
+                ...Uma armadilha que te impede de faturar <span class="text-brand-green font-bold"><strong>R$150,00 por hora,<strong></span> ainda esta semana?
+            </h2>
+
+            <div data-animate class="reveal-on-scroll aspect-video mb-12 shadow-xl rounded-lg overflow-hidden max-w-4xl mx-auto relative bg-gray-dark" id="video-container">
+                <div id="video-placeholder" class="absolute inset-0 cursor-pointer group">
+                    <img src="https://via.placeholder.com/1280x720/111827/FFFFFF?text=Thumbnail+VSL+Renda+Clima" alt="Vídeo VSL Renda Clima" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75" id="video-thumbnail" loading="eager">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <button aria-label="Play Video" class="absolute z-10 text-white transition-transform duration-300 group-hover:scale-110">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-20 h-20 md:w-28 md:h-28 text-brand-orange drop-shadow-lg">
+                                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm14.024-.983a1.125 1.125 0 010 1.966l-5.603 3.113A1.125 1.125 0 019 15.113V8.887c0-.857.921-1.4 1.671-.983l5.603 3.113z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                </div>
+             </div>
+    </header>
+
+    <main>
+        <section data-animate class="reveal-on-scroll py-12 bg-gray-dark text-white">
+    <div class="container mx-auto px-4 max-w-5xl">
+        <h2 class="text-3xl font-bold text-center mb-8 text-block-shadow">Conheça o Arquiteto do 'Negócio de Partida Rápida'</h2>
+        <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="md:w-1/3 flex justify-center">
+                <img src="https://i.ibb.co/C3mNhMn1/comprimida.webp" alt="Gabriel Caldeira" class="rounded-full shadow-2xl border-4 border-white w-48 h-48 md:w-64 md:h-64 object-cover transition duration-300 transform hover:scale-105">
+            </div>
+            <div class="md:w-2/3">
+                <h3 class="text-2xl font-semibold mb-4 text-block-shadow">A "Referência Absoluta" não é um título; é uma missão nascida da trincheira.</h3>
+                <p class="mb-4 text-lg text-white/80 text-block-shadow font-normal">Gabriel Caldeira não é um 'professor' que leu em livros. Com mais de 8 anos de experiência pessoal e vindo de uma família com mais de 20 anos de tradição em refrigeração (FCaldeira), ele viu de perto a 'paralisia dos R$ 5.000' travar incontáveis autônomos e pais de família.</p>
+                <p class="mb-4 text-lg text-white/80 text-block-shadow font-normal">Ele não apenas quebrou essa armadilha para si mesmo, mas arquitetou o 'Método Renda-Clima': o sistema exato que permite a qualquer executor dedicado construir uma fonte de renda de no mínimo R$150/hora, com segurança e baixo custo!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section data-animate class="reveal-on-scroll py-16 bg-gray-light">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-4 text-block-shadow">Alunos que Quebraram a 'Armadilha dos R$5.000,00'</h2>
+                <p class="text-center text-xl mb-10 text-gray-700 text-block-shadow">Não acredite em nós. Acredite na 'Partida Rápida'. Veja o que acontece dias após aplicar o 'Método Renda-Clima'.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-white p-4 rounded-lg shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                        <img src="https://i.ibb.co/MbsfSNj/Untitled-design-1.png" alt="Depoimento Aluno 1 - Velocidade" class="w-full h-auto rounded-md">
+                        <p class="text-center mt-3 font-semibold text-gray-800">Já Lucarando R$600,00 Ainda no Início do Treinamento...</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                        <img src="https://i.ibb.co/RGwJrNKW/3-1.webp" alt="Depoimento Aluno 2 - ROI Imediato" class="w-full h-auto rounded-md">
+                        <p class="text-center mt-3 font-semibold text-gray-800">Ele tinha Zero Conhecimento, Mas Fez Acontecer!</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+                        <img src="https://i.ibb.co/CgRg7yX/2-OK.jpg" alt="Depoimento Aluno 3 - Quebra do Paradoxo" class="w-full h-auto rounded-md">
+                        <p class="text-center mt-3 font-semibold text-gray-800">Em 5 horas ele fez 1/2 Salário Mínimo. Sensacional!!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8 text-block-shadow">O Arsenal Completo do seu 'Negócio de Partida Rápida'</h2>
+        <p class="text-center text-xl mb-12 text-gray-700 max-w-3xl mx-auto text-block-shadow">Dentro do Método Renda-Clima™, você vai destravar o arsenal completo baseado em 5 Pilares Simples:</p>
+        <div class="space-y-10 max-w-4xl mx-auto">
+
+            <div class="flex items-start gap-5">
+                <div class="flex-shrink-0 bg-brand-green text-white rounded-full p-3 shadow-md" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-1 text-block-shadow">PILAR #1: O Arsenal 'Lucro-Rápido'</h3>
+                    <p class="text-gray-700 text-block-shadow font-normal">O checklist exato de ferramentas de baixo custo que se pagam integralmente (e com sobra) já no seu primeiro serviço de R$150,00. (Isso destrói a 'armadilha dos R$5.000', provando que seu investimento inicial tem retorno imediato.)</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-5">
+                <div class="flex-shrink-0 bg-brand-green text-white rounded-full p-3 shadow-md" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-1 text-block-shadow">PILAR #2: O 'Script Fecha-Fácil' de WhatsApp</h3>
+                    <p class="text-gray-700 text-block-shadow font-normal">O passo-a-passo exato de copy-paste (que validamos) para converter um 'curioso' em um 'cliente pagante' em menos de 5 minutos, se posicionando como um 'Especialista Premium'.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-5">
+                <div class="flex-shrink-0 bg-brand-green text-white rounded-full p-3 shadow-md" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-1 text-block-shadow">PILAR #3: A 'Venda Casada' de R$350,00</h3>
+                    <p class="text-gray-700 text-block-shadow font-normal">Como usar a Higienização (R$150,00) para 'fazer' com esse cliente queira fechar um segundo serviço (R$200,00), na mesma visita, dobrando seu faturamento por hora!</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-5">
+                <div class="flex-shrink-0 bg-brand-green text-white rounded-full p-3 shadow-md" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-1 text-block-shadow">PILAR #4: A 'Estratégia Anti-Inverno'</h3>
+                    <p class="text-gray-700 text-block-shadow font-normal">Você não vai ficar sem serviço. Vamos te entregar as estratégias exatas para manter seu faturamento alto mesmo nos meses frios, explorando um vácuo que 99% dos amadores ignoram.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-5">
+                <div class="flex-shrink-0 bg-brand-green text-white rounded-full p-3 shadow-md" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M12 11a3 3 0 11-6 0 3 3 0 016 0zm6 3a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-1 text-block-shadow">PILAR #5: O Mapa de 'Parcerias & Fornecedores'</h3>
+                    <p class="text-gray-700 text-block-shadow font-normal">Vamos "deixar de bandeja" todas as dicas para ter relacionamentos de sucesso com fornecedores (para pagar menos) e criar parcerias estratégicas (para receber clientes de graça).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        <section data-animate class="reveal-on-scroll py-16 bg-gray-light">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <h2 class="text-3xl font-bold text-center mb-12 text-block-shadow">A 'Armadilha dos R$5.000,00' vs. O 'Arsenal Lucro-Rápido': <span class="text-gray-dark">A Prova Lógica</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+
+                    <div class="border-4 border-red-500 bg-red-50 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300">
+                        <h3 class="text-2xl font-bold text-red-600 mb-4 text-center">❌ A ARMADILHA (A Paralisia)</h3>
+                        <p class="text-center mb-4 text-gray-700">(Foco em Instalação, Apenas Algumas Ferramentas, Fora o Investimento no Curso de Instalação)</p>
+                        <div class="flex justify-center gap-4 mb-6">
+                            <img src="https://i.ibb.co/218wdPHB/1.jpg" alt="Bomba Vácuo" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                            <img src="https://i.ibb.co/tpvRXGzK/2.jpg" alt="Manifold" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                            <img src="https://i.ibb.co/tw3QJc1q/3.jpg" alt="Flangeador" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                            <img src="https://i.ibb.co/s88k8D6/4.jpg" alt="Martelete" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                        </div>
+                        <ul class="space-y-3 text-gray-800">
+                            <li class="text-lg"><strong>INVESTIMENTO:</strong> <span class="font-black text-xl text-red-700">Em média R$5.000,00, mediante a tudo que é necessário!</span></li>
+                            <li class="text-lg"><strong>RETORNO:</strong> Incerto (Requer Ajudante + Alta Complexidade Técnica)</li>
+                        </ul>
+                    </div>
+
+                    <div class="border-4 border-brand-green bg-green-50 p-6 rounded-lg shadow-xl hover:shadow-2xl transition duration-300">
+                        <h3 class="text-2xl font-bold text-brand-green mb-4 text-center">✅ O ARSENAL (A Partida Rápida)</h3>
+                        <p class="text-center mb-4 text-gray-700">(Foco em Higienização. Os itens abaixo a maioria das pessoas já os possuem!)</p>
+                        <div class="flex justify-center gap-4 mb-6">
+                            <img src="https://i.ibb.co/9kqPZFtv/6.jpg" alt="Wap/Lavadora Pressão" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                            <img src="https://i.ibb.co/5gp3KCfx/7.jpg" alt="Kit Chaves Básicas" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                            <img src="https://i.ibb.co/rRD2dtnD/8.jpg" alt="Borrifador/Produtos" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                            <img src="https://i.ibb.co/6RB4Jkbk/9.jpg" alt="Borrifador/Produtos" class="w-24 h-24 object-contain rounded-md transition duration-300 transform hover:scale-105">
+                        </div>
+                        <ul class="space-y-3 text-gray-800">
+                            <li class="text-lg"><strong>INVESTIMENTO:</strong> Auto-Liquidável (Pago no 1º Serviço)</li>
+                            <li class="text-lg"><strong>RETORNO:</strong> <span class="font-black text-xl text-brand-green">R$150/hora</span> (Serviço Médio de 40 Minutos, aonde você apenas o realiza!)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-inner max-w-3xl mx-auto border border-gray-200">
+                    <h3 class="text-2xl font-bold text-center mb-6 text-gray-800 text-block-shadow">O Mapa do Faturamento (Matemática Simples):</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-gray-700">
+                        <div>
+                            <p class="text-lg font-medium">1 Serviço (40 min)</p>
+                            <p class="text-3xl font-black text-brand-green mt-1">= R$150,00</p>
+                        </div>
+                        <div>
+                            <p class="text-lg font-medium">1 Sábado (4 serviços)</p>
+                            <p class="text-3xl font-black text-brand-green mt-1">= R$600,00</p>
+                        </div>
+                        <div>
+                            <p class="text-lg font-medium">Renda Extra (10h/sem)</p>
+                            <p class="text-3xl font-black text-brand-green mt-1">= R$4.000+/mês</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section data-animate class="reveal-on-scroll py-16 bg-white">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <h2 class="text-3xl font-bold text-center mb-4 text-block-shadow">O Ecossistema Completo de Negócios</h2>
+                <p class="text-center text-xl mb-12 text-gray-700 text-block-shadow">Veja tudo que compõe o 'Negócio de Partida Rápida' no seu potencial máximo:</p>
+                <div class="flex flex-col md:flex-row gap-10 items-center">
+                    <div class="md:w-1/2">
+                        <img src="https://i.ibb.co/j9rYzmhn/movckup.png" alt="Mockup do Ecossistema Renda-Clima" class="w-full h-auto shadow-2xl rounded-lg transition duration-300 transform hover:scale-105 hover:shadow-glow-yellow">
+                    </div>
+                    <div class="md:w-1/2 space-y-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-block-shadow">COMPONENTE #1: Curso + Certificação</h3>
+                            <p class="text-gray-700 text-block-shadow">O treinamento completo para dominar a técnica e se posicionar no mercado.</p>
+                            <p class="font-semibold mt-2">(Valor Normal: <span class="line-through text-gray-500">R$197,00</span>)</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-block-shadow">COMPONENTE #2: Curso Atendimento Premium</h3>
+                            <p class="text-gray-700 text-block-shadow">Como encantar o cliente, justificar preços mais altos e gerar indicações automáticas.</p>
+                            <p class="font-semibold mt-2">(Valor Normal: <span class="line-through text-gray-500">R$97,00</span>)</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-block-shadow">COMPONENTE #3: Grupo VIP WhatsApp</h3>
+                            <p class="text-gray-700 text-block-shadow">O seu 'Mentor de Bolso'. Tire dúvidas técnicas e de negócio diretamente com Gabriel e a equipe.</p>
+                            <p class="font-semibold mt-2">(Valor Normal: <span class="line-through text-gray-500">R$297/ano</span>)</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-block-shadow">COMPONENTE #4: Pack Artes Prontas Canva</h3>
+                            <p class="text-gray-700 text-block-shadow">Sua imagem profissional pronta para usar nas redes sociais e atrair clientes em poucos minutos!</p>
+                            <p class="font-semibold mt-2">(Valor Normal: <span class="line-through text-gray-500">R$47,00</span>)</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-block-shadow">COMPONENTE #5: Consultoria em Grupo</h3>
+                            <p class="text-gray-700 text-block-shadow">Acesso ao vivo ao Gabriel para análise de casos reais e estratégias avançadas.</p>
+                            <p class="font-semibold mt-2">(Valor Normal: <span class="line-through text-gray-500">R$497/ano</span>)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-16 p-6 bg-gray-dark text-white rounded-lg max-w-4xl mx-auto shadow-lg">
+                    <h3 class="text-3xl font-black mb-4 text-block-shadow">VALOR TOTAL: <span class="text-red-500 line-through">R$1.135,00</span></h3>
+                    <p class="text-xl text-block-shadow">Seu primeiro cliente de R$150,00 já paga o investimento e o arsenal. Mas você não paga R$1.135 hoje...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="oferta" data-animate class="reveal-on-scroll py-16 bg-gray-dark">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-black text-center text-white mb-6 leading-tight text-block-shadow">ESCOLHA SEU CAMINHO PARA A LIBERDADE MÁXIMA</h2>
+                <p class="text-center text-lg text-white/90 mb-12 max-w-2xl mx-auto text-block-shadow">Todos os caminhos levam à transformação. Sua única escolha é a rapidez com que você quer chegar lá!</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch max-w-5xl mx-auto">
+
+                    <div class="bg-white p-6 rounded-lg shadow-xl border border-gray-200 flex flex-col transition duration-300 hover:shadow-2xl">
+                        <div class="text-center mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">PLANO PRATA</h3>
+                            <p class="text-gray-600 text-sm mt-1">O Pontapé Inicial para Faturar R$150/h...</p>
+                        </div>
+                        <div class="text-center mb-6">
+                            <p class="text-3xl font-bold text-gray-900">10x R$8,41</p>
+                            <p class="text-base text-gray-500 mt-1">ou R$70,00 à vista</p>
+                            <p class="text-xs font-bold text-gray-900 mt-1">(APENAS R$0,28 POR DIA)</p>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-base flex-grow">
+                            <li class="flex items-start gap-2 text-brand-green">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1 text-gray-800">Curso de Higienização (+ Certificação)</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-brand-green">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1 text-gray-800">Acesso por 1 Ano às Aulas</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-gray-400 line-through">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                                <span class="flex-1">Curso de Atendimento ao Cliente</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-gray-400 line-through">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                                <span class="flex-1">Grupo VIP de Alunos</span>
+                            </li>
+                        </ul>
+                        <button data-plan="prata" class="cta-checkout cta-button w-full bg-gray-dark text-white font-bold py-3 px-4 rounded-lg hover:bg-gray-700 transition duration-300 mt-auto">GARANTIR PLANO PRATA</button>
+                        <div class="mt-4 pricing-cta-button">
+                            <img src="https://i.ibb.co/NBT4krm/PAGAMENTO-PRETO.png" alt="Formas de Pago" class="h-14 w-auto mx-auto">
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-2xl border-4 border-brand-yellow-highlight flex flex-col relative transform md:scale-105 z-10 transition duration-300 hover:shadow-glow-yellow">
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-brand-yellow-highlight text-gray-900 font-bold py-1.5 px-4 rounded-full shadow-md text-sm whitespace-nowrap">MAIS POPULAR</div>
+                        <div class="text-center mt-4 mb-4">
+                            <h3 class="text-2xl font-bold text-gray-900">PLANO OURO</h3>
+                            <p class="text-gray-600 text-sm mt-1">O Negócio de Partida Rápida Essencial!</p>
+                        </div>
+               <div class="text-center mb-6">
+    <p class="text-3xl font-bold text-brand-yellow-highlight drop-shadow-md whitespace-nowrap">12xR$10,03</p>
+    <p class="text-base text-gray-500 mt-1">ou R$ 97,00 à vista</p>
+    <p class="text-xs font-bold text-gray-900 mt-1">(APENAS R$0,33 POR DIA)</p>
+</div>
+                        <ul class="space-y-3 mb-8 text-base flex-grow">
+                            <li class="flex items-start gap-2 text-brand-green font-semibold">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1 text-gray-800">Acesso VITALÍCIO às Aulas</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-brand-green">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1 text-gray-800">Curso de Higienização (+ Certificação)</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-brand-green">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1 text-gray-800">BÔNUS: Curso de Atendimento ao Cliente</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-brand-green">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1 text-gray-800">BÔNUS: Acesso ao Grupo VIP de Alunos</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-gray-400 line-through">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                                <span class="flex-1">Pack de Artes Prontas no Canva</span>
+                            </li>
+                        </ul>
+                        <button data-plan="ouro" class="cta-checkout cta-button cta-pulse w-full bg-brand-yellow-highlight text-gray-900 font-bold py-4 px-4 rounded-lg shadow-lg hover:bg-yellow-500 transition duration-300 text-lg mt-auto">GARANTIR PLANO OURO</button>
+                        <div class="mt-4 pricing-cta-button">
+                            <img src="https://i.ibb.co/NBT4krm/PAGAMENTO-PRETO.png" alt="Formas de Pago" class="h-14 w-auto mx-auto">
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl flex flex-col h-full text-white dark-card transition duration-300 hover:shadow-2xl">
+                        <div class="text-center mb-4">
+                            <h3 class="text-2xl font-bold">PLANO DIAMANTE</h3>
+                            <p class="text-white/80 text-sm mt-1">O Ecossistema Completo para Executores (Consultoria Inclusa)!</p>
+                        </div>
+                        <div class="text-center mb-6">
+                            <p class="text-3xl font-bold">12x R$15,20</p>
+                            <p class="text-base text-white/70 mt-1">ou R$147,00 à vista</p>
+                            <p class="text-xs font-bold text-white/90 mt-1">(APENAS R$0,49 POR DIA)</p>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-base flex-grow">
+                            <li class="flex items-start gap-2 font-semibold">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1">Acesso VITALÍCIO às Aulas</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1">Todo o conteúdo do Plano Ouro</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1">BÔNUS: Pack de Artes Prontas no Canva</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="h-5 w-5 flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                                <span class="flex-1">BÔNUS MASTER: 1 Ano de Acesso à Consultoria em Grupo</span>
+                            </li>
+                        </ul>
+                        <button data-plan="diamante" class="cta-checkout cta-button w-full bg-white text-gray-800 font-bold py-3 px-4 rounded-lg hover:bg-gray-200 transition duration-300 mt-auto">GARANTIR PLANO DIAMANTE</button>
+                        <div class="mt-4 pricing-cta-button">
+                            <img src="https://i.ibb.co/5gDbZHDs/PAGAMENTO-BRANCO.png" alt="Formas de Pago" class="h-14 w-auto mx-auto">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section data-animate class="reveal-on-scroll py-16 bg-white">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <h2 class="text-3xl font-bold text-center mb-8 text-block-shadow">Este 'Negócio de Partida Rápida' é para você? (O Filtro de Executores)</h2>
+                <p class="text-center text-xl mb-12 text-gray-700 text-block-shadow">Este sistema não é para todos. Nós formamos a maior comunidade de executores do país.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-green-50 p-6 rounded-lg border-l-4 border-brand-green shadow-md">
+                        <h3 class="text-xl font-bold mb-4 text-block-shadow">Este "Ecossistema" é para você se:</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="text-brand-green font-bold text-xl mt-px" aria-hidden="true">✅</span>
+                                <p class="text-gray-700 text-block-shadow">Você já é Autônomo e busca diversificar sua renda com um serviço rápido e lucrativo.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-brand-green font-bold text-xl mt-px" aria-hidden="true">✅</span>
+                                <p class="text-gray-700 text-block-shadow">Você não tem NENHUMA experiência, mas tem disposição para aprender e aplicar um método validado.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-brand-green font-bold text-xl mt-px" aria-hidden="true">✅</span>
+                                <p class="text-gray-700 text-block-shadow">Você está paralisado pela 'Armadilha dos R$ 5.000' e precisa de uma forma de começar com baixo custo.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-brand-green font-bold text-xl mt-px" aria-hidden="true">✅</span>
+                                <p class="text-gray-700 text-block-shadow">Você é um Pai de Família que precisa de uma renda extra confiável sem sacrificar tempo longe de casa.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-500 shadow-md">
+                        <h3 class="text-xl font-bold mb-4 text-block-shadow">Para quem NÃO é:</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-500 font-bold text-xl mt-px" aria-hidden="true">❌</span>
+                                <p class="text-gray-700 text-block-shadow">Você quer apenas 'aprender por hobby' e não tem intenção de transformar o conhecimento em dinheiro.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-500 font-bold text-xl mt-px" aria-hidden="true">❌</span>
+                                <p class="text-gray-700 text-block-shadow">Você é um 'colecionador de cursos' que compra, assiste, mas nunca executa o que aprendeu.</p>
+                            </li>
+                             <li class="flex items-start gap-3">
+                                <span class="text-red-500 font-bold text-xl mt-px" aria-hidden="true">❌</span>
+                                <p class="text-gray-700 text-block-shadow">Você busca fórmulas mágicas de enriquecimento rápido sem esforço ou dedicação.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section data-animate class="reveal-on-scroll py-16 bg-gray-light">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-4 text-block-shadow">O Nosso 'Pacto de Confiança Mútua' (Garantia Dupla Blindada)</h2>
+                <p class="text-center text-xl mb-12 text-gray-700 text-block-shadow">Sua decisão é 100% segura. Você está protegido pela nossa Garantia Dupla Blindada:</p>
+                <div class="flex flex-col md:flex-row gap-10 items-center max-w-5xl mx-auto">
+                    <div class="md:w-1/3 flex justify-center">
+                        <img src="https://i.ibb.co/Z60VZVm1/3.webp" alt="Selo de Garantia Dupla Blindada" class="w-48 h-48 md:w-64 md:h-64 transition duration-300 transform hover:scale-105">
+                    </div>
+                    <div class="md:w-2/3 space-y-8">
+                        <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-gray-dark hover:shadow-xl transition duration-300">
+                            <h3 class="text-2xl font-bold mb-3 text-gray-dark text-block-shadow">1. Garantia Incondicional de 30 Dias</h3>
+                            <p class="text-gray-700 text-block-shadow">Entre hoje, explore todo o ecossistema. Se em 30 dias você decidir que não é para você, basta enviar um email ou mensagem no WhatsApp e devolvemos 100% do seu investimento. Sem perguntas, sem letras miúdas.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-brand-orange hover:shadow-xl transition duration-300">
+                            <h3 class="text-2xl font-bold mb-3 text-brand-orange text-block-shadow">2. Garantia 'Primeiro Cliente' (Ouro/Diamante)</h3>
+                            <p class="text-gray-700 text-block-shadow">Se você entrar nos planos Ouro ou Diamante, aplicar o método passo a passo e não conseguir seu primeiro cliente pagante em 30 dias, nós devolvemos seu dinheiro E você ganha uma consultoria individual de 1 hora com Gabriel para ajustar sua rota.</p>
+                        </div>
+                        <p class="text-center text-xl font-semibold italic text-gray-800 text-block-shadow">É simples. Ou você tem o resultado, ou o risco é 100% nosso.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="aviso-final-trigger" data-animate class="reveal-on-scroll py-12 bg-red-600 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-6 text-block-shadow">AVISO FINAL (O Porquê Agir Agora)</h2>
+                <p class="text-xl mb-6 max-w-4xl mx-auto text-block-shadow">O 'Método Renda-Clima' é um sistema vivo. O Grupo VIP e a Consultoria exigem nosso tempo e dedicação pessoal para cada aluno.</p>
+                <p class="text-xl mb-6 max-w-4xl mx-auto text-block-shadow">Para garantir a qualidade máxima do suporte, esta oferta especial (com preços reduzidos e bônus exclusivos) é estritamente por tempo limitado.</p>
+                <div class="my-8 bg-white/20 border border-white/30 p-4 rounded-lg inline-block shadow-inner backdrop-blur-sm">
+                    <h3 class="text-xl font-bold uppercase tracking-wider text-block-shadow">Oferta especial termina em:</h3>
+                    <div id="countdown" class="text-4xl md:text-6xl font-black tracking-wider mt-2">
+                        <span id="minutes">11</span>:<span id="seconds">00</span>
+                    </div>
+                    <p class="text-sm mt-2">Expira hoje, <span id="currentDate"></span></p>
+                </div>
+                <p class="text-xl max-w-4xl mx-auto text-block-shadow">Após o fim do relógio, os preços retornarão ao normal (Prata R$ 99,00 / Ouro R$197,00 / Diamante R$299,00) e os Bônus Exclusivos serão removidos permanentemente!</p>
+            </div>
+        </section>
+
+        <section data-animate class="reveal-on-scroll py-16 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-6 text-block-shadow">A paralisia termina agora!</h2>
+                <p class="text-xl mb-6 max-w-3xl mx-auto text-gray-700 text-block-shadow">A escolha é sua. Voltar a se 'distrair' com a armadilha dos R$5.000,00 e continuar adiando seus planos...</p>
+                <p class="text-xl mb-10 max-w-3xl mx-auto text-gray-700 text-block-shadow">Ou tomar a decisão inteligente: Baixo risco, alto potencial de retorno e garantia dupla.</p>
+                <button onclick="scrollToOffer()" class="cta-button cta-button-main cta-pulse bg-brand-orange text-white font-bold py-4 px-10 rounded-lg shadow-lg hover:bg-orange-600 transition duration-300 text-xl md:text-2xl">
+                    SIM, QUERO DESTRAVAR MEU NEGÓCIO AGORA
+                </button>
+                <p class="text-sm mt-4 text-gray-500">Clique, escolha seu 'Caminho de Aceleração' e comece imediatamente.</p>
+            </div>
+        </section>
+        <section class="py-16 bg-gray-100">
+    <div class="container mx-auto px-4 max-w-5xl">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800 text-block-shadow">Os Números do 'Negócio de Partida Rápida' Não Mentem:</h2>
+        <div id="animated-counters" class="reveal-on-scroll" data-animate>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+
+                <div class="p-6 bg-white rounded-lg shadow-xl transform transition duration-300 hover:scale-105">
+                    <h3 class="text-4xl md:text-5xl font-black text-brand-green" data-target="2384" data-prefix="+">0</h3>
+                    <p class="mt-2 text-lg font-semibold text-gray-700">Executores na Maior Comunidade do País</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-lg shadow-xl transform transition duration-300 hover:scale-105">
+                    <h3 class="text-4xl md:text-5xl font-black text-brand-green" data-target="99.7" data-suffix="%">0</h3>
+                    <p class="mt-2 text-lg font-semibold text-gray-700">Índice de Satisfação com o Método Renda-Clima™</p>
+                </div>
+
+                <div class="p-6 bg-white rounded-lg shadow-xl transform transition duration-300 hover:scale-105">
+                    <h3 class="text-4xl md:text-5xl font-black text-brand-green" data-target="314" data-prefix="+">0</h3>
+                    <p id="new-users-label" class="mt-2 text-lg font-semibold text-gray-700">'Negócios de Partida Rápida' Iniciados este Mês</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="faq" data-animate class="reveal-on-scroll py-16 bg-gray-light">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h2 class="text-3xl font-bold text-center mb-4 text-block-shadow">Suas Últimas Dúvidas Aniquiladas</h2>
+                <p class="text-center text-xl mb-12 text-gray-700 text-block-shadow">(O Caminho Livre para a Partida Rápida)</p>
+                <div class="space-y-4" id="faq-accordion">
+
+                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center font-semibold text-lg hover:bg-gray-50 transition duration-150" aria-expanded="false" aria-controls="faq-content-1">
+                            <span>1. Por quanto tempo terei acesso ao curso?</span>
+                            <span class="text-gray-dark text-2xl icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-content-1">
+                            <div class="p-6 border-t">
+                                <p class="text-gray-700 text-block-shadow">Seu acesso depende do plano escolhido. No Plano Prata, você tem acesso por 1 ano. Nos Planos Ouro e Diamante, o acesso é VITALÍCIO, incluindo todas as futuras atualizações do treinamento.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center font-semibold text-lg hover:bg-gray-50 transition duration-150" aria-expanded="false" aria-controls="faq-content-2">
+                            <span>2. Como o conteúdo é entregue? Preciso esperar?</span>
+                            <span class="text-gray-dark text-2xl icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-content-2">
+                            <div class="p-6 border-t">
+                                <p class="text-gray-700 text-block-shadow">O acesso é imediato após a confirmação do pagamento. O conteúdo é 100% online, composto por vídeo-aulas práticas, checklists e acesso à comunidade. Você pode acessar 24/7 pelo celular ou computador.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center font-semibold text-lg hover:bg-gray-50 transition duration-150" aria-expanded="false" aria-controls="faq-content-3">
+                            <span>3. E se eu não me adaptar? Qual a garantia real?</span>
+                            <span class="text-gray-dark text-2xl icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-content-3">
+                            <div class="p-6 border-t">
+                                <p class="text-gray-700 text-block-shadow">Você está coberto pela Garantia Dupla. Primeiro, a garantia incondicional de 30 dias (reembolso total com 1 clique). Segundo (para Ouro/Diamante), a Garantia 'Primeiro Cliente': se aplicar e não tiver resultado em 30 dias, recebe 100% de volta + consultoria 1-a-1. O risco é ZERO.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center font-semibold text-lg hover:bg-gray-50 transition duration-150" aria-expanded="false" aria-controls="faq-content-4">
+                            <span>4. Terei suporte para dúvidas técnicas ou de negócio?</span>
+                            <span class="text-gray-dark text-2xl icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-content-4">
+                            <div class="p-6 border-t">
+                                <p class="text-gray-700 text-block-shadow">Sim! Nos Planos Ouro e Diamante, você tem acesso ao Grupo VIP de WhatsApp, onde nossa equipe e o próprio Gabriel respondem dúvidas rapidamente. Além disso, o Plano Diamante inclui acesso às Consultorias em Grupo 2x por mês.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                        <button class="accordion-header w-full text-left p-6 flex justify-between items-center font-semibold text-lg hover:bg-gray-50 transition duration-150" aria-expanded="false" aria-controls="faq-content-5">
+                            <span>5. Preciso de muito dinheiro para comprar as ferramentas?</span>
+                            <span class="text-gray-dark text-2xl icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-content" id="faq-content-5">
+                            <div class="p-6 border-t">
+                                <p class="text-gray-700 text-block-shadow">Não! Essa é a beleza do método. O 'Arsenal Lucro-Rápido' (Pilar 1) foca em ferramentas de baixo custo. O investimento total nas ferramentas iniciais é projetado para ser PAGO integralmente pelo seu primeiro serviço de R$150,00.</p>
+                            </div>
+                        </div>
+                    </div>
+<div class="container mx-auto px-6 pt-4">
+        <div class="flex justify-center items-center gap-3 md:gap-3">
+            <img src="https://i.ibb.co/TqBGbCZc/section-class-py-16-mdpy-24-pastor-bg-div-class-container-mx-auto-px-6-max-w-4xl-h2-class-text-3xl-f.webp" alt="Sello Sitio Seguro" class="h-20 md:h-20 w-auto">
+        </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-dark text-white py-8">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p class="mb-4">Método Renda-Clima™ | Gabriel Caldeira © 2025. Todos os direitos reservados.</p>
+            <div class="mb-4 space-x-4">
+                <button onclick="openModal('modal-privacidade')" class="hover:text-brand-yellow-highlight underline transition">Política de Privacidade</button>
+                <button onclick="openModal('modal-termos')" class="hover:text-brand-yellow-highlight underline transition">Termos de Uso</button>
+            </div>
+            <div class="text-gray-400 max-w-5xl mx-auto space-y-4 text-xs font-normal">
+    <p>Isenção de responsabilidade sobre resultados: Os resultados apresentados nesta página (incluindo depoimentos de alunos) são reais, mas não garantem que você obterá os mesmos resultados. O sucesso depende do seu esforço individual, dedicação e aplicação do método ensinado. Não prometemos enriquecimento rápido ou resultados sem trabalho.</p>
+    <p>Isenção de responsabilidade da Meta, Google: Este site não faz parte do site do Facebook ou do Facebook Inc. Além disso, este site NÃO é endossado pelo Facebook de forma alguma. FACEBOOK é uma marca comercial da FACEBOOK, Inc. Este site não é afiliado ou endossado pelo Google, YouTube, TikTok ou qualquer entidade do grupo Alphabet Inc. ou ByteDance Ltd. Nossas publicidades e esta página não são garantias de resultados e não promovem "esquemas de enriquecimento rápido".</p>
+</div>
+        </div>
+    </footer>
+
+    <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 bg-white p-4 shadow-xl border-t border-gray-200 z-40 md:hidden transition-transform transform translate-y-full">
+        <button onclick="scrollToOffer()" class="cta-button w-full bg-brand-orange text-white font-bold py-4 px-4 rounded-lg shadow-lg hover:bg-orange-600 transition duration-300 text-lg">DESTRAVAR MEU NEGÓCIO AGORA</button>
+    </div>
+
+    <div id="exit-popup" class="modal fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[2000] hidden opacity-0 p-4">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-lg w-full relative text-center">
+            <button onclick="closeModal('exit-popup')" aria-label="Fechar Popup" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <h2 class="text-4xl font-black text-red-600 mb-6">ESPERE! Não vá embora ainda!</h2>
+            <p class="text-lg mb-4">Você está prestes a fechar a página e voltar para a mesma rotina...</p>
+            <p class="text-lg mb-4">Contas apertadas? Sonhos travados pela 'paralisia dos R$5.000,00'?</p>
+            <p class="text-lg mb-6 font-semibold">Você vai realmente desistir da chance de faturar R$150/hora com risco zero e continuar paralisado?</p>
+            <button onclick="closeExitAndScroll()" class="cta-button w-full bg-brand-green text-white font-bold py-4 px-4 rounded-lg shadow-lg hover:bg-green-600 transition duration-300 text-xl mb-4">
+                NÃO! Quero meu 'Negócio de Partida Rápida' AGORA!
+            </button>
+            <button onclick="closeModal('exit-popup')" class="text-sm text-gray-400 hover:text-gray-600 underline">Não, obrigado. Eu prefiro continuar adiando meus planos...</button>
+        </div>
+    </div>
+
+    <div id="modal-privacidade" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[2001] hidden opacity-0 p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full h-[85vh] flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center sticky top-0 bg-white z-10">
+            <h2 class="text-2xl font-bold">Política de Privacidade</h2>
+            <button onclick="closeModal('modal-privacidade')" aria-label="Fechar Política de Privacidade" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+        </div>
+        <div class="p-6 overflow-y-auto text-gray-700">
+            <p class="mb-4"><strong>Última atualização:</strong> 10 de Janeiro de 2025</p> 
+            <p class="mb-4 font-normal">Bem-vindo ao Método Renda-Clima™ ("nós", "nos" ou "nossa equipe"). Temos o compromisso de proteger a sua privacidade. Esta Política de Privacidade explica como coletamos, usamos e protegemos suas informações quando você visita nosso site e acessa nosso Ecossistema 'Partida Rápida'.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">1. Informações que Coletamos</h3>
+            <p class="mb-2 font-normal"><strong>Informações Fornecidas por Você:</strong> Dados que você nos fornece ao se inscrever, comprar ou interagir com nosso suporte (nome, e-mail, telefone, dados de pagamento processados por plataforma segura).</p>
+            <p class="mb-2 font-normal"><strong>Dados Derivados:</strong> Informações coletadas automaticamente pelo nosso servidor quando você acessa o site, como seu endereço IP, tipo de navegador, sistema operacional e páginas visitadas. Estes dados são usados de forma agregada e anônima para melhorar a sua experiência e a performance do site.</p>
+            <p class="mb-4 font-normal"><strong>Informações de Dispositivo:</strong> Podemos coletar informações sobre o seu dispositivo (computador, celular) para otimizar a exibição do nosso conteúdo e plataforma.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">2. Como Usamos Suas Informações</h3>
+            <p class="mb-2 font-normal">Usamos as informações coletadas para:</p>
+            <ul class="list-disc ml-6 space-y-1 mb-4">
+                <li class="font-normal">Processar seu pedido e gerenciar sua conta no Ecossistema 'Partida Rápida'.</li>
+                <li class="font-normal">Enviar informações importantes sobre o método, atualizações e suporte.</li>
+                <li class="font-normal">Personalizar sua experiência de aprendizado e navegação.</li>
+                <li class="font-normal">Analisar tendências de uso (de forma anônima) para melhorar nossos serviços.</li>
+                <li class="font-normal">Prevenir atividades fraudulentas e garantir a segurança do site.</li>
+            </ul>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">3. Compartilhamento de Informações</h3>
+            <p class="mb-4 font-normal">Nós <strong>NÃO</strong> compartilhamos, vendemos, alugamos ou trocamos suas informações pessoais com terceiros para fins promocionais. Suas informações podem ser compartilhadas apenas com provedores de serviço essenciais (como plataforma de pagamento e hospedagem do conteúdo) que estão contratualmente obrigados a proteger seus dados e usá-los somente para os fins que contratamos.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">4. Cookies e Tecnologias Semelhantes</h3>
+            <p class="mb-4 font-normal">Podemos usar cookies e tecnologias semelhantes para entender suas preferências, personalizar sua experiência e analisar o tráfego do site. Você pode configurar seu navegador para recusar cookies, mas isso pode afetar a funcionalidade de algumas partes do nosso site. Nenhuma informação pessoal identificável é coletada através de cookies.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">5. Segurança da Informação</h3>
+            <p class="mb-4 font-normal">Utilizamos medidas de segurança administrativas, técnicas e físicas para proteger suas informações pessoais. No entanto, lembre-se que nenhum sistema de segurança é 100% impenetrável. Fazemos o nosso melhor para proteger seus dados, mas não podemos garantir segurança absoluta.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">6. Seus Direitos</h3>
+            <p class="mb-4 font-normal">Você tem o direito de acessar, corrigir ou solicitar a exclusão de suas informações pessoais. Entre em contato conosco pelo e-mail abaixo para exercer esses direitos.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">7. Contato</h3>
+            <p class="font-normal">Se tiver dúvidas sobre esta Política de Privacidade, entre em contato conosco:</p>
+            <p class="font-normal"><strong>E-mail:</strong> gabriel.caldeira@hotmail.com</p>
+        </div>
+    </div>
+</div>
+
+    <div id="modal-termos" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[2001] hidden opacity-0 p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full h-[85vh] flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center sticky top-0 bg-white z-10">
+            <h2 class="text-2xl font-bold">Termos de Uso</h2>
+            <button onclick="closeModal('modal-termos')" aria-label="Fechar Termos de Uso" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+        </div>
+        <div class="p-6 overflow-y-auto text-gray-700">
+            <p class="mb-4"><strong>Última atualização:</strong> 10 de Janeiro de 2025</p> 
+
+            <h3 class="text-lg font-bold mt-6 mb-2">1. Aceitação dos Termos</h3>
+            <p class="mb-4 font-normal">Ao acessar e usar nosso site e o Ecossistema 'Partida Rápida' ("Serviço"), você ("Usuário") concorda em cumprir estes Termos de Uso e nossa Política de Privacidade. Se você não concorda com algum destes termos, por favor, não utilize o Serviço.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">2. Propriedade Intelectual</h3>
+            <p class="mb-4 font-normal">Todo o conteúdo presente no Serviço, incluindo textos, vídeos, gráficos, logos, materiais didáticos e o nome Método Renda-Clima™, são de propriedade exclusiva de Gabriel Caldeira ou devidamente licenciados, protegidos pelas leis de direitos autorais e marcas registradas do Brasil. É proibida a cópia, reprodução, distribuição ou criação de trabalhos derivados sem nossa autorização expressa por escrito.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">3. Declarações do Usuário</h3>
+            <p class="mb-2 font-normal">Ao usar o Serviço, você declara e garante que:</p>
+            <ul class="list-disc ml-6 space-y-1 mb-4">
+                <li class="font-normal">Tem capacidade legal para concordar com estes Termos.</li>
+                <li class="font-normal">Não é menor de 18 anos.</li>
+                <li class="font-normal">Não acessará o Serviço através de meios automatizados ou não humanos (bots, scripts, etc.), exceto por mecanismos de busca padrão.</li>
+                <li class="font-normal">Não usará o Serviço para nenhuma finalidade ilegal ou não autorizada.</li>
+                <li class="font-normal">Suas informações de cadastro são verdadeiras e precisas.</li>
+            </ul>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">4. Atividades Proibidas</h3>
+            <p class="mb-2 font-normal">O uso do Serviço é destinado exclusivamente ao seu aprendizado e aplicação pessoal para construção do seu negócio. Você concorda em não:</p>
+             <ul class="list-disc ml-6 space-y-1 mb-4">
+                <li class="font-normal">Compartilhar seu acesso (login e senha) com terceiros.</li>
+                <li class="font-normal">Copiar, vender, revender ou explorar comercialmente qualquer parte do conteúdo do Método Renda-Clima™.</li>
+                <li class="font-normal">Usar o Serviço para criar um produto ou serviço concorrente.</li>
+                <li class="font-normal">Tentar burlar qualquer medida de segurança do site ou plataforma.</li>
+                <li class="font-normal">Usar a comunidade (Grupo VIP) para spam, assédio ou qualquer atividade ilegal.</li>
+            </ul>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">5. Isenção de Responsabilidade sobre Resultados (Disclaimer)</h3>
+            <p class="mb-4 font-normal">O conteúdo do Método Renda-Clima™ é fornecido para fins educacionais e informativos sobre estratégias de negócio no ramo de higienização de ar condicionado. Os resultados apresentados (incluindo depoimentos e projeções de faturamento como R$ 150/hora ou R$ 4k+/mês) <strong>NÃO</strong> são garantidos. Eles representam o potencial do método, mas os resultados reais podem variar significativamente de pessoa para pessoa. O seu sucesso depende exclusivamente do seu próprio esforço, dedicação, aplicação consistente do método ensinado e das condições do seu mercado local. Nosso objetivo é fornecer as ferramentas e o conhecimento prático para você buscar seus objetivos, mas a responsabilidade pela execução e pelos resultados é inteiramente sua.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">6. Limitação de Responsabilidade</h3>
+            <p class="mb-4 font-normal">Em nenhuma circunstância nós (Gabriel Caldeira, Método Renda-Clima™ ou afiliados) seremos responsáveis por quaisquer danos diretos, indiretos, incidentais, especiais ou consequenciais decorrentes do seu uso ou incapacidade de usar o Serviço, mesmo que tenhamos sido avisados da possibilidade de tais danos.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">7. Lei Aplicável</h3>
+            <p class="mb-4 font-normal">Estes Termos de Uso serão regidos e interpretados de acordo com as leis da República Federativa do Brasil.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">8. Modificações nos Termos</h3>
+            <p class="mb-4 font-normal">Reservamo-nos o direito de modificar estes Termos a qualquer momento. Notificaremos sobre alterações atualizando a data de "Última atualização". É sua responsabilidade revisar periodicamente.</p>
+
+            <h3 class="text-lg font-bold mt-6 mb-2">9. Contato</h3>
+            <p class="font-normal">Se tiver dúvidas sobre estes Termos de Uso, entre em contato conosco:</p>
+            <p class="font-normal"><strong>E-mail:</strong> gabriel.caldeira@hotmail.com</p>
+        </div>
+    </div>
+</div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // --- Configuration ---
+        const CONFIG = {
+            // SUBSTITUA AQUI OS LINKS DE CHECKOUT REAIS
+            CHECKOUT_LINKS: {
+                'prata': '[LINK_CHECKOUT_PRATA]',
+                'ouro': '[LINK_CHECKOUT_OURO]',
+                'diamante': '[LINK_CHECKOUT_DIAMANTE]'
+            },
+            // SUBSTITUA AQUI O ID DO VÍDEO (Ex: YouTube, Vimeo, PandaVideo)
+            VIDEO_ID: 'VIDEO_ID_AQUI',
+            VIDEO_PROVIDER: 'youtube' // Suporte inicial para 'youtube'
+        };
+
+        // --- Utility Functions ---
+        function scrollToElement(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.scrollIntoView({behavior: 'smooth'});
+            }
+        }
+        window.scrollToOffer = () => scrollToElement('oferta');
+
+
+        // --- Feature: Progress Bar ---
+        function initProgressBar() {
+            const progressBar = document.getElementById('progress-bar');
+            if (!progressBar) return;
+
+            window.addEventListener('scroll', () => {
+                const scrollPosition = window.scrollY;
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (scrollPosition / totalHeight) * 100;
+                progressBar.style.width = progress + '%';
+            });
+        }
+
+        // --- Feature: Reveal on Scroll (Animations) ---
+        function initRevealOnScroll() {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Otimização: Para de observar após a animação ocorrer
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: "0px 0px -100px 0px", // Dispara um pouco antes do elemento chegar ao fundo da tela
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('[data-animate]').forEach(el => revealObserver.observe(el));
+        }
+
+        // --- Feature: Visitor Counter Simulation ---
+        function initVisitorCounter() {
+            const counterEl = document.getElementById('visitor-counter');
+            const countSpan = document.getElementById('visitor-count');
+            if (!counterEl || !countSpan) return;
+
+            // Aparece após 3 segundos
+            setTimeout(() => {
+                counterEl.classList.add('visible');
+
+                // Define um número inicial aleatório
+                let currentCount = Math.floor(Math.random() * (180 - 130 + 1)) + 130;
+                countSpan.textContent = currentCount;
+
+                // Simula flutuação de visitantes
+                setInterval(() => {
+                    const change = Math.random() > 0.6 ? -1 * (Math.floor(Math.random() * 2) + 1) : Math.floor(Math.random() * 3) + 1;
+                    currentCount = Math.max(120, currentCount + change); // Evita que o número caia muito
+                    countSpan.textContent = currentCount;
+                }, (Math.random() * (8000 - 4000)) + 4000); // Intervalo entre 4s e 8s
+
+            }, 3000);
+        }
+
+        // --- Feature: Scarcity Countdown Timer ---
+        function initCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const currentDateEl = document.getElementById('currentDate');
+            const triggerEl = document.getElementById('aviso-final-trigger');
+
+            // Atualiza a data atual
+            if (currentDateEl) {
+                const today = new Date();
+                const day = today.getDate();
+                const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+                const month = monthNames[today.getMonth()];
+                currentDateEl.textContent = `${day} de ${month}`;
+            }
+
+            if (!countdownEl || !minutesEl || !secondsEl || !triggerEl) return;
+
+            let countdownInterval = null;
+
+            const startCountdown = () => {
+                // Evita múltiplos intervalos
+                if (countdownInterval !== null) return;
+
+                // Define o tempo final (11 minutos a partir de agora)
+                const countdownTime = new Date().getTime() + 11 * 60 * 1000;
+
+                function updateCountdown() {
+                    const now = new Date().getTime();
+                    const difference = countdownTime - now;
+
+                    if (difference <= 0) {
+                        countdownEl.innerHTML = "OFERTA ENCERRADA!";
+                        if (countdownInterval) clearInterval(countdownInterval);
+                        return;
+                    }
+
+                    const minutes = Math.floor(difference / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    minutesEl.textContent = minutes.toString().padStart(2, '0');
+                    secondsEl.textContent = seconds.toString().padStart(2, '0');
+                }
+
+                countdownInterval = setInterval(updateCountdown, 1000);
+                updateCountdown(); // Atualiza imediatamente
+            };
+
+            // Inicia o timer apenas quando a seção se torna visível
+            const countdownObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        startCountdown();
+                        observer.unobserve(triggerEl); // Inicia apenas uma vez
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            countdownObserver.observe(triggerEl);
+        }
+
+        // --- Feature: Social Proof Toasts Simulation ---
+        function initSocialProof() {
+            const triggerSection = document.getElementById('oferta');
+            if (!triggerSection) return;
+
+            // Dados simulados (Focados no Brasil)
+            const userData = {
+                names: ["Ana C.", "João S.", "Mariana L.", "Pedro H.", "Camila F.", "Lucas M.", "Sofia R.", "Mateus B.", "Julia V.", "Rafael G.", "Beatriz A.", "Guilherme P."],
+                locations: ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Recife, PE", "Porto Alegre, RS", "Salvador, BA", "Fortaleza, CE", "Brasília, DF", "Manaus, AM", "Goiânia, GO", "Campinas, SP"]
+            };
+
+            const messages = [
+                "{name}, de {location}, acabou de garantir o Plano Ouro!",
+                "Neste momento, 3 pessoas de {location} destravaram o acesso.",
+                "{name}, de {location}, fez upgrade para o Plano Diamante. 💎",
+                "Mais um futuro profissional de {location} entrou para a turma!",
+                "{name} garantiu a vaga no Plano Ouro. Faturamento à vista! 🚀"
+            ];
+
+            let nextToastTimeout;
+            let notificationCount = 0;
+            const maxNotifications = 10; // Limita o número total de notificações
+
+            const showToast = () => {
+                if (notificationCount >= maxNotifications) {
+                    clearTimeout(nextToastTimeout);
+                    return;
+                }
+
+                const toast = document.createElement('div');
+                toast.className = 'social-proof-toast';
+
+                // Seleciona dados aleatórios
+                const randomName = userData.names[Math.floor(Math.random() * userData.names.length)];
+                const randomLocation = userData.locations[Math.floor(Math.random() * userData.locations.length)];
+                let randomMessage = messages[Math.floor(Math.random() * messages.length)];
+
+                // Formata a mensagem
+                toast.innerHTML = randomMessage
+                    .replace('{name}', `<strong class="text-gray-dark">${randomName}</strong>`)
+                    .replace('{location}', `<strong class="text-gray-dark">${randomLocation}</strong>`);
+
+                document.body.appendChild(toast);
+
+                // Animação de entrada
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 100);
+
+                // Animação de saída e remoção
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            toast.parentNode.removeChild(toast);
+                        }
+                    }, 500);
+                }, 5000); // Toast fica visível por 5 segundos
+
+                notificationCount++;
+
+                // Agenda a próxima notificação
+                const nextInterval = (Math.random() * (15 - 8) + 8) * 1000; // Intervalo entre 8s e 15s
+                nextToastTimeout = setTimeout(showToast, nextInterval);
+            };
+
+            const initializeSocialProof = () => {
+                // Começa a mostrar toasts após 8 segundos da ativação
+                setTimeout(showToast, 8000);
+            };
+
+             // Ativa a prova social quando a seção de oferta entra na tela
+            const socialProofObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        initializeSocialProof();
+                        observer.unobserve(triggerSection); // Ativa apenas uma vez
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            socialProofObserver.observe(triggerSection);
+        }
+
+        // --- Feature: Modals (Generic Open/Close) ---
+        function initModals() {
+            window.openModal = function(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    setTimeout(() => modal.classList.add('opacity-100'), 10); // Permite a transição de opacidade
+                    document.body.style.overflow = 'hidden'; // Trava o scroll do fundo
+                }
+            }
+
+            window.closeModal = function(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('opacity-100');
+                    setTimeout(() => modal.classList.add('hidden'), 300); // Espera a transição terminar
+                    document.body.style.overflow = 'auto'; // Libera o scroll do fundo
+                }
+            }
+        }
+
+        // --- Feature: FAQ Accordion (Accessibility Enhanced) ---
+        function initAccordion() {
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = header.querySelector('.icon');
+
+                header.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+                    // Fecha todos os outros itens abertos
+                    document.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                        if (activeItem !== item) {
+                            activeItem.classList.remove('active');
+                            activeItem.querySelector('.accordion-content').style.maxHeight = null;
+                            activeItem.querySelector('.icon').textContent = '+';
+                            activeItem.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+
+                    // Alterna o estado do item clicado
+                    if (!isActive) {
+                        item.classList.add('active');
+                        content.style.maxHeight = content.scrollHeight + "px"; // Define a altura para animação
+                        icon.textContent = '-';
+                        header.setAttribute('aria-expanded', 'true');
+                    } else {
+                        item.classList.remove('active');
+                        content.style.maxHeight = null;
+                        icon.textContent = '+';
+                        header.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+        }
+
+        // --- Feature: Sticky CTA (Mobile) ---
+        function initStickyCTA() {
+            const stickyCta = document.getElementById('sticky-cta');
+            const offerSection = document.getElementById('oferta');
+
+            if (stickyCta && offerSection) {
+                // Oculta o CTA fixo quando a seção de oferta está visível
+                const stickyObserver = new IntersectionObserver((entries) => {
+                    // Se a seção de oferta está intersectando, esconde o CTA fixo
+                    stickyCta.classList.toggle('translate-y-full', entries[0].isIntersecting);
+                }, {
+                    threshold: 0.1 // Ajuste o threshold conforme necessário
+                });
+
+                stickyObserver.observe(offerSection);
+            }
+        }
+
+        // --- Feature: Exit Intent Popup ---
+        function initExitIntent() {
+            let eIShown=false;
+            const sEI=(e)=>{
+                if(e.clientY<10&&!eIShown){
+                    openModal('exit-popup');
+                    eIShown=true;
+                    document.removeEventListener('mouseleave',sEI)
+                }
+            };
+            setTimeout(()=>{document.addEventListener('mouseleave',sEI)},5e3);
+            
+            window.closeExitAndScroll=function(){
+                closeModal('exit-popup');
+                scrollToOffer()
+            }
+        }
+
+        // --- Feature: Video Lazy Loading (Click to Play) ---
+        function initVideoLazyLoad() {
+            const videoContainer = document.getElementById('video-container');
+            const videoPlaceholder = document.getElementById('video-placeholder');
+
+            if (videoContainer && videoPlaceholder) {
+                videoPlaceholder.addEventListener('click', function() {
+                    if (CONFIG.VIDEO_ID === 'VIDEO_ID_AQUI') {
+                        alert("Erro: O ID do vídeo não foi configurado no código.");
+                        return;
+                    }
+
+                    // Mostra o loader
+                    videoPlaceholder.innerHTML = '<div class="absolute inset-0 flex items-center justify-center bg-gray-dark/90"><div class="loader"></div></div>';
+
+                    // Cria o iframe baseado no provedor
+                    const iframe = document.createElement('iframe');
+                    let videoSrc = '';
+
+                    if (CONFIG.VIDEO_PROVIDER === 'youtube') {
+                        videoSrc = `https://www.youtube.com/embed/${CONFIG.VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
+                    }
+                    // Adicione outros provedores (Vimeo, Panda) aqui se necessário
+
+                    iframe.setAttribute('src', videoSrc);
+                    iframe.setAttribute('frameborder', '0');
+                    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+                    iframe.setAttribute('allowfullscreen', '');
+                    iframe.className = 'absolute inset-0 w-full h-full';
+
+                    // Substitui o placeholder pelo iframe quando o vídeo carregar
+                    iframe.onload = () => {
+                         videoContainer.innerHTML = '';
+                         videoContainer.appendChild(iframe);
+                    };
+                    iframe.onerror = () => {
+                        videoContainer.innerHTML = '<p class="text-white text-center p-8">Erro ao carregar o vídeo. Tente novamente mais tarde.</p>';
+                    }
+
+                }, { once: true }); // Garante que o evento só dispare uma vez
+            }
+        }
+
+
+        // --- Feature: Checkout Handling & Analytics (InitiateCheckout) ---
+        function initCheckout() {
+            const checkoutButtons = document.querySelectorAll('.cta-checkout');
+
+            function handleCheckout(plan) {
+                const isMobile = window.innerWidth <= 768;
+                const checkoutUrlBase = CONFIG.CHECKOUT_LINKS[plan];
+
+                if (!checkoutUrlBase || checkoutUrlBase.startsWith('[')) {
+                    console.error("Link de checkout não configurado para o plano:", plan);
+                    alert("Desculpe, o link de checkout ainda não está disponível. Tente novamente mais tarde.");
+                    return;
+                }
+
+                // Define os parâmetros do evento
+                const planValues = {'prata': 70.00, 'ouro': 97.00, 'diamante': 147.00};
+                const planNames = {'prata': "Plano Prata", 'ouro': "Plano Ouro", 'diamante': "Plano Diamante"};
+                const eventId_ic = generateEventId();
+                const customData_ic = {
+                    content_name: planNames[plan],
+                    value: planValues[plan],
+                    currency: 'BRL'
+                };
+
+                // Constrói a URL final com parâmetros UTM/FBCLID se necessário
+                let finalCheckoutUrl = checkoutUrlBase;
+                try {
+                    const urlObj = new URL(checkoutUrlBase);
+                    // Adiciona o event_id para deduplicação no CAPI
+                    urlObj.searchParams.set('event_id', eventId_ic);
+                    // Adiciona o pixel ID se a plataforma de checkout precisar (ex: Hotmart)
+                    if (!urlObj.searchParams.has('fb_pixel') && typeof FB_PIXEL_ID !== 'undefined' && !FB_PIXEL_ID.includes('[')) {
+                         urlObj.searchParams.set('fb_pixel', FB_PIXEL_ID);
+                    }
+                    finalCheckoutUrl = urlObj.toString();
+                } catch (e) {
+                    console.error("URL de checkout inválida:", checkoutUrlBase, e);
+                    return;
+                }
+
+                // Dispara o evento (Browser e Server)
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'InitiateCheckout', customData_ic, {eventID: eventId_ic});
+                }
+                if (typeof sendToServer !== 'undefined') {
+                    sendToServer('InitiateCheckout', eventId_ic, customData_ic);
+                }
+
+                // Redirecionamento (Ajuste para Widget se necessário)
+                console.log("Redirecionando para checkout:", finalCheckoutUrl);
+
+                // Usamos um pequeno delay para dar tempo dos eventos serem enviados
+                setTimeout(() => {
+                    window.location.href = finalCheckoutUrl;
+                }, 300);
+
+                /*
+                // Exemplo de como usar Widget Hotmart no Desktop (Requer script Hotmart
+                if (!isMobile && checkoutUrlBase.includes('hotmart.com')) {
+                     try {
+                        // Lógica do Widget Hotmart aqui
+                        // Hotmart.checkout(....);
+                        console.log("Desktop: Abrindo Widget Hotmart (Simulado)");
+                     } catch(e) {
+                        console.error("Widget Error, fallback to redirect:", e);
+                        setTimeout(() => { window.location.href = finalCheckoutUrl; }, 300);
+                     }
+                } else {
+                     setTimeout(() => { window.location.href = finalCheckoutUrl; }, 300);
+                }
+                */
+            }
+
+            checkoutButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const plan = this.getAttribute('data-plan');
+                    handleCheckout(plan);
+                });
+            });
+        }
+
+        // --- Initialization ---
+        initProgressBar();
+        initRevealOnScroll();
+        initVisitorCounter();
+        initCountdown();
+        initSocialProof();
+        initModals();
+        initAccordion();
+        initStickyCTA();
+        initExitIntent();
+        initVideoLazyLoad();
+        initCheckout();
+
+    }); // End DOMContentLoaded
+    </script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const countersSection = document.getElementById('animated-counters');
+
+    const animateCounters = (entries, observer) => {
+        entries.forEach(entry => {
+            // Verifica se a seção dos contadores entrou na área visível
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('h3[data-target]');
+
+                counters.forEach(counter => {
+                    // Evita re-animar se já foi animado (opcional, mas bom)
+                    if (counter.dataset.animated) {
+                        return;
+                    }
+                    counter.dataset.animated = true; // Marca como animado
+
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const prefix = counter.getAttribute('data-prefix') || '';
+                    const suffix = counter.getAttribute('data-suffix') || '';
+                    const duration = 2000; // Duração da animação em milissegundos (2 segundos)
+                    const frameDuration = 1000 / 60; // 60 frames por segundo
+                    const totalFrames = Math.round(duration / frameDuration);
+                    let frame = 0;
+                    const initialValue = 0; // Começa sempre do zero
+
+                    const countUp = () => {
+                        frame++;
+                        // Função de easing (suavização) - easeOutQuad
+                        const progress = frame / totalFrames;
+                        const easedProgress = progress * (2 - progress);
+                        let currentValue = initialValue + (target - initialValue) * easedProgress;
+
+                        // Formata o número (inteiro ou decimal)
+                        let formattedNumber;
+                        if (target % 1 !== 0 && target.toString().includes('.')) { // Se o target for decimal
+                            const decimalPlaces = target.toString().split('.')[1].length;
+                            formattedNumber = currentValue.toFixed(decimalPlaces);
+                        } else { // Se o target for inteiro
+                            formattedNumber = Math.floor(currentValue);
+                        }
+
+                        counter.textContent = prefix + formattedNumber + suffix;
+
+                        if (frame < totalFrames) {
+                            requestAnimationFrame(countUp); // Continua a animação no próximo frame
+                        } else {
+                            // Garante que o valor final exato seja exibido
+                            if (target % 1 !== 0 && target.toString().includes('.')) {
+                                counter.textContent = prefix + target.toFixed(target.toString().split('.')[1].length) + suffix;
+                            } else {
+                                counter.textContent = prefix + target + suffix;
+                            }
+                        }
+                    };
+
+                    requestAnimationFrame(countUp); // Inicia a animação
+                });
+
+                // Para de observar a seção uma vez que a animação começou
+                observer.unobserve(entry.target);
+            }
+        });
+    };
+
+    // Cria o observador que vai chamar a função animateCounters
+    const observer = new IntersectionObserver(animateCounters, {
+        threshold: 0.1 // Começa quando 10% da seção estiver visível
+    });
+
+    // Começa a observar a seção dos contadores, se ela existir
+    if (countersSection) {
+        observer.observe(countersSection);
+    } else {
+        console.warn("Elemento #animated-counters não encontrado para iniciar a animação.");
+    }
+});
+</script>
+</body>
+</html>
